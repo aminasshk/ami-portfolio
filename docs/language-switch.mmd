@@ -1,0 +1,12 @@
+sequenceDiagram
+    actor Visitor as Посетитель
+    participant Page as Текущая языковая страница
+    participant Host as Статический хостинг
+    Visitor->>Page: Выбирает язык
+    opt JavaScript доступен
+        Page->>Page: Определяет видимый раздел
+        Page->>Page: Добавляет якорь к ссылке выбранного языка
+    end
+    Page->>Host: Запрашивает языковую страницу
+    Host-->>Page: Отдаёт HTML
+    Page-->>Visitor: Показывает выбранный язык и сохранённый раздел
