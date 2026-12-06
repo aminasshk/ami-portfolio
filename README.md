@@ -2,7 +2,7 @@
 
 A five-language portfolio for Ami, a third-year Information Systems student at the Kazakh-British Technical University (KBTU) in Almaty. It covers her education, the AirWatch team project, her interests and career plans. AirWatch is presented as a project case study.
 
-[InfinityFree domain](https://ami-portfolio.infy.click/) · [GitHub repository](https://github.com/aminasshk/ami-portfolio)
+[InfinityFree domain](https://ami-portfolio.infy.click/kk/#about) · [GitHub repository](https://github.com/aminasshk/ami-portfolio)
 
 ## Features
 
