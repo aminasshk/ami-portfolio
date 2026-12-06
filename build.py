@@ -34,7 +34,9 @@ PHOTO_URL = "https://commons.wikimedia.org/wiki/File:Almaty_K%C3%B6k_T%C3%B6be.j
 def locale_href(current, target):
     prefix = "" if current == "ru" else "../"
     path = LANGUAGES[target][2]
-    return prefix or "./" if path == "./" else prefix + path
+    if path == "./":
+        return prefix or "./"
+    return prefix + path
 
 
 def language_menu(lang):

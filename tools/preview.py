@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PUBLIC = ROOT / "dist"
 DOWNLOADS = {
     "/__download/ami-portfolio-site.zip": ("ami-portfolio-site.zip", "public"),
-    "/__download/ami-portfolio-source.zip": ("ami-portfolio-source.zip", "source"),
+    "/__download/02_Source.zip": ("02_Source.zip", "source"),
 }
 
 
@@ -26,10 +26,14 @@ class PreviewHandler(SimpleHTTPRequestHandler):
 
         filename, kind = download
         if kind == "source":
-            data = subprocess.check_output(
+            archive = io.BytesIO(subprocess.check_output(
                 ["git", "archive", "--format=zip", "--prefix=ami-portfolio/", "HEAD"],
                 cwd=ROOT,
-            )
+            ))
+            history = subprocess.check_output(["git", "bundle", "create", "-", "--all"], cwd=ROOT)
+            with ZipFile(archive, "a", compression=ZIP_DEFLATED) as bundle:
+                bundle.writestr("ami-portfolio.git.bundle", history)
+            data = archive.getvalue()
         else:
             archive = io.BytesIO()
             with ZipFile(archive, "w", compression=ZIP_DEFLATED) as bundle:

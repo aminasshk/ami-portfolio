@@ -24,6 +24,12 @@ python -m http.server 3000 --directory dist
 
 Для предпросмотра и скачивания сборки в Cloud можно использовать `python tools/preview.py --bind 0.0.0.0 --port 3000`. На обычный хостинг загружаются только файлы из `dist/`.
 
+## Проверка и история
+
+Архив исходников содержит папку проекта и файл `ami-portfolio.git.bundle` с историей Git. Чтобы восстановить историю, выполни `git clone ami-portfolio.git.bundle ami-portfolio-repo`. Папка проекта в ZIP подходит для просмотра исходников сразу после распаковки.
+
+При установленном Python Playwright можно повторить браузерные проверки командой `python tools/check.py --browser chromium`. Используй `--executable` для установленного Chromium и `--axe-file` для проверки доступности с локальной копией axe-core. Сервер на порту 3000 должен быть запущен.
+
 ## Публикация на InfinityFree
 
 1. Создай бесплатный аккаунт и поддомен. Используй File Manager или FTP.
