@@ -29,6 +29,12 @@ STACK_LABELS = {
 }
 GITHUB = "https://github.com/aminasshk"
 PHOTO_URL = "https://commons.wikimedia.org/wiki/File:Almaty_K%C3%B6k_T%C3%B6be.jpg"
+PORTRAIT = "ami-portrait.webp"
+SCHOOL_URL = "https://178.alschool.kz/main/1249-licej-tlzhaty.html"
+INTENTION_URL = (
+    "https://www.islamweb.net/ar/library/content/60/1407/"
+    "%D8%B9%D8%A8%D8%AF-%D8%A7%D9%84%D9%84%D9%87-%D8%A8%D9%86-%D8%A7%D9%84%D9%85%D8%A8%D8%A7%D8%B1%D9%83"
+)
 
 
 def locale_href(current, target):
@@ -71,6 +77,29 @@ def render_courses(years, courses):
     return "\n        ".join(groups)
 
 
+def hero_photo(texts, prefix):
+    if (ROOT / "assets" / PORTRAIT).is_file():
+        return {
+            "hero_photo_class": " hero-photo--portrait",
+            "hero_photo_file": PORTRAIT,
+            "hero_photo_srcset": "",
+            "hero_photo_alt": escape(texts["portraitAlt"]),
+            "hero_photo_credit": "",
+        }
+    return {
+        "hero_photo_class": "",
+        "hero_photo_file": "almaty-640.webp",
+        "hero_photo_srcset": (
+            f' srcset="{prefix}assets/almaty-640.webp 640w, {prefix}assets/almaty-1280.webp 1280w"'
+            ' sizes="(max-width: 760px) calc(100vw - 36px), (max-width: 1240px) 50vw, 590px"'
+        ),
+        "hero_photo_alt": escape(texts["photoAlt"]),
+        "hero_photo_credit": (
+            f'<a href="{PHOTO_URL}">{escape(texts["photoCredit"])} <span aria-hidden="true">↗</span></a>'
+        ),
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=ROOT / "dist")
@@ -92,11 +121,14 @@ def main():
         destination = args.output / LANGUAGES[lang][2]
         destination.mkdir(parents=True, exist_ok=True)
         tokens = {key: escape(value) for key, value in texts.items() if isinstance(value, str)}
+        prefix = "" if lang == "ru" else "../"
+        tokens.update(hero_photo(texts, prefix))
         tokens.update(
             lang=lang,
-            prefix="" if lang == "ru" else "../",
+            prefix=prefix,
             github=GITHUB,
-            photo_url=PHOTO_URL,
+            school_url=SCHOOL_URL,
+            intention_url=INTENTION_URL,
             stack_label=STACK_LABELS[lang],
             alternates="\n".join(
                 f'  <link rel="alternate" hreflang="{other}" href="{locale_href(lang, other)}">'

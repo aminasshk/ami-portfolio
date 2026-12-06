@@ -34,25 +34,37 @@ $alternates
         <p class="hero-description">$heroText</p>
         <a class="button" href="#projects">$viewWork <span aria-hidden="true">↘</span></a>
       </div>
-      <figure class="hero-photo">
-        <img src="${prefix}assets/almaty-640.webp"
-             srcset="${prefix}assets/almaty-640.webp 640w, ${prefix}assets/almaty-1280.webp 1280w"
-             sizes="(max-width: 760px) calc(100vw - 36px), (max-width: 1240px) 50vw, 590px"
-             alt="$photoAlt" width="1280" height="853" fetchpriority="high">
+      <figure class="hero-photo$hero_photo_class">
+        <img src="${prefix}assets/$hero_photo_file"$hero_photo_srcset
+             alt="$hero_photo_alt" fetchpriority="high">
         <figcaption>
           <span>$location</span>
-          <a href="$photo_url">$photoCredit <span aria-hidden="true">↗</span></a>
+          $hero_photo_credit
         </figcaption>
       </figure>
     </section>
 
     <section class="container section about-section" id="about" aria-labelledby="about-title">
       <div class="section-heading">
-        <h2 id="about-title">$aboutTitle</h2>
+        <h2 id="about-title">$aboutTitle <span class="section-emoji" aria-hidden="true">🌷</span></h2>
       </div>
       <div class="text-column">
         <p>$about</p>
         <p>$outside</p>
+      </div>
+    </section>
+
+    <section class="container quotes-section" id="quotes" aria-labelledby="quotes-title">
+      <h2 id="quotes-title">$quotesTitle <span class="section-emoji" aria-hidden="true">✨</span></h2>
+      <div class="quotes-grid">
+        <figure class="quote">
+          <blockquote><p>«$progressQuote»</p></blockquote>
+          <figcaption>$progressCredit</figcaption>
+        </figure>
+        <figure class="quote">
+          <blockquote><p>«$intentionQuote»</p></blockquote>
+          <figcaption><a href="$intention_url">$intentionCredit <span aria-hidden="true">↗</span></a></figcaption>
+        </figure>
       </div>
     </section>
 
@@ -66,8 +78,10 @@ $alternates
             <p>$degree</p>
           </div>
           <div class="education-item">
-            <p class="eyebrow">$schoolLabel</p>
+            <p class="eyebrow">$schoolLabel <span aria-hidden="true">📚</span></p>
             <h3>$school</h3>
+            <p>$schoolDetails</p>
+            <a class="text-link" href="$school_url">$schoolSource <span aria-hidden="true">↗</span></a>
           </div>
         </div>
         <h3 class="courses-title">$coursesTitle</h3>
@@ -108,7 +122,10 @@ $alternates
           <h3>$learningTitle</h3>
           <p>$learningText</p>
         </div>
-        <p class="certificate">$certificate</p>
+        <div class="certificate">
+          <p class="certificate-name"><span aria-hidden="true">🏅</span> $certificate</p>
+          <p>$certificateDetails</p>
+        </div>
       </div>
     </section>
 
